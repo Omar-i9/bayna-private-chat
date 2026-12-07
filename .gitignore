@@ -1,0 +1,9 @@
+.env
+.env.*
+*.log
+.DS_Store
+.wrangler/
+node_modules/
+.dev.vars
+.dev.vars.*
+*.zip

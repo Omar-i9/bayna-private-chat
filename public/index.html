@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a111d">
+  <meta name="description" content="بيننا — مساحة محادثة خاصة لشخصين فقط.">
+  <title>بيننا — محادثة خاصة</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="app">
+    <section id="authScreen" class="auth-layout">
+      <div class="intro">
+        <div class="brand-mark">ب</div>
+        <div class="eyebrow">مساحة خاصة، بين شخصين</div>
+        <h1>الحكي أحلى<br><span>لما يكون بيننا.</span></h1>
+        <p>مكان بسيط إلك ولشخص قريب منك. بدون مجموعات، بدون إعلانات، وبدون ضجيج. حسابان فقط ومحادثة واحدة.</p>
+        <div class="intro-points"><div class="point"><i></i> حسابات خاصة</div><div class="point"><i></i> رسائل وصور</div><div class="point"><i></i> محفوظة بأمان</div></div>
+      </div>
+      <div class="auth-card">
+        <div class="card-heading"><h2 id="authTitle">أهلاً بعودتك</h2><p id="authSubtitle">سجّل دخولك وارجع لمحادثتك الخاصة.</p></div>
+        <div class="tabs"><button id="loginTab" class="tab active" type="button">تسجيل الدخول</button><button id="registerTab" class="tab" type="button">إنشاء حساب</button></div>
+        <form id="loginForm" autocomplete="on">
+          <div class="field"><label for="loginUsername">اسم المستخدم</label><input id="loginUsername" name="username" autocomplete="username" maxlength="24" placeholder="مثلاً: omar_7" required></div>
+          <div class="field"><label for="loginPassword">كلمة المرور</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="أدخل كلمة المرور" required></div>
+          <button class="primary" type="submit">دخول إلى بيننا</button>
+          <p id="loginError" class="auth-error" aria-live="polite"></p>
+        </form>
+        <form id="registerForm" class="hidden" autocomplete="on">
+          <div class="field"><label for="registerUsername">اسم المستخدم</label><input id="registerUsername" name="username" autocomplete="username" minlength="3" maxlength="24" placeholder="3 إلى 24 حرفاً أو رقماً" required><div class="hint">استخدم الحروف الإنجليزية والأرقام والرموز . _ - فقط.</div></div>
+          <div class="field"><label for="registerPassword">كلمة المرور</label><input id="registerPassword" name="new-password" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="10 أحرف على الأقل" required></div>
+          <div class="field"><label for="inviteCode">كود الدعوة</label><input id="inviteCode" name="invite" autocomplete="off" placeholder="الكود الذي استلمته من صاحب الموقع" required></div>
+          <button class="primary" type="submit">إنشاء حسابي</button>
+          <p id="registerError" class="auth-error" aria-live="polite"></p>
+        </form>
+        <div class="secure-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> دخول خاص — لا نطلب بريدك الإلكتروني</div>
+      </div>
+    </section>
+
+    <section id="appScreen" class="app-frame hidden">
+      <aside class="sidebar">
+        <div class="side-brand"><div class="brand-mark">ب</div><div><strong>بيننا</strong><small>محادثة خاصة لشخصين</small></div></div>
+        <div class="profile"><div id="profileAvatar" class="avatar">؟</div><strong id="profileName">المستخدم</strong><small>معرّفك الخاص</small><div class="id-box"><span id="profileId">BY-000000</span><button id="copySideId" class="copy-btn" type="button">نسخ</button></div></div>
+        <div class="side-footer"><p>هذه المساحة محدودة بحسابين فقط. شارك معرّفك مع الشخص الذي تريد التواصل معه.</p><button id="logoutButton" class="ghost-btn" type="button">تسجيل الخروج</button></div>
+      </aside>
+      <section class="main-panel">
+        <header class="topbar">
+          <div class="mobile-brand"><div class="brand-mark">ب</div><strong>بيننا</strong></div>
+          <div id="topTitle" class="top-title"><div class="top-avatar">؟</div><div><strong>مساحتك الخاصة</strong><small>كل شيء يبدأ من هنا</small></div></div>
+          <button id="mobileLogout" class="ghost-btn" type="button">خروج</button>
+        </header>
+        <div id="content" class="content"></div>
+        <div id="composer" class="chat-compose hidden">
+          <div class="compose-tools"><button id="imageButton" class="tool-btn" type="button" aria-label="إرسال صورة" title="إرسال صورة">＋</button><input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden></div>
+          <textarea id="messageInput" class="compose-input" rows="1" maxlength="4000" placeholder="اكتب رسالتك هنا..."></textarea>
+          <button id="sendButton" class="send-btn" type="button" aria-label="إرسال">➤</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
